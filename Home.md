@@ -11,8 +11,7 @@ v1.1.11 version of the library.
 The library contains various tools (shanten, agari, hand calculation)
 for the Japanese version of mahjong (riichi mahjong).
 
-Riichi mahjong hands calculation
-================================
+## Riichi mahjong hands calculation
 
 It supports optional features like:
 
@@ -39,7 +38,7 @@ The code was validated on tenhou.net phoenix replays in total on
 So, we can say that our hand calculator works the same way that
 tenhou.net hand calculation.
 
-# How to use
+## How to use
 
 You can find more examples here: [https://github.com/MahjongRepository/mahjong/blob/master/doc/examples.py](example.py)
 
