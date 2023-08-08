@@ -1,9 +1,6 @@
-本文档支持多语言版本：[English](https://github.com/MahjongRepository/mahjong/wiki)
-|
-[简体中文](https://github.com/MahjongRepository/mahjong/wiki/Home-%5BCN%5D)
+本软件包支持Python 3.7及以上版本
 
-本软件包支持Python 3.6及以上版本。若您需要与Python
-2兼容，请使用本软件包v1.1.11版本。
+若您需要与Python 2兼容，请使用本软件包v1.1.11版本。
 
 本软件包包含日本麻雀（立直麻雀）各种相关计算工具（向听数计算、和牌判定、得点计算等）。
 
