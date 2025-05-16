@@ -1,6 +1,6 @@
-Python 3.8+ is supported.
+Python 3.9+ is supported.
 
-If you need Python 2 support you can use v1.1.11 version of the library.
+If you need Python 2 support, you can use the v1.1.11 version of the library.
 
 The library contains various tools (shanten, agari, hand calculation)
 for the Japanese version of mahjong (riichi mahjong).
@@ -9,22 +9,22 @@ for the Japanese version of mahjong (riichi mahjong).
 
 It supports optional features like:
 
-| Feature                                                                                      | Keyword parameter              | Default value |
-| -------------------------------------------------------------------------------------------- | -------------------------------|---------------|
-| Disable or enable open tanyao yaku                                                           | has_open_tanyao              | False
-| Disable or enable aka dora in the hand                                                       | has_aka_dora                 | False
-| Disable or enable double yakuman (like suuanko tanki)                                        | has_double_yakuman           | True
-| Settings for different kazoe yakuman calculation (it сan be an yakuman or a sanbaiman)       | kazoe_limit                  | HandConstants.KAZOE_LIMITED
-| Support kiriage mangan                                                                       | kiriage                      | False
-| Allow to disable additional +2 fu in open hand (you can make 1-20 hand with that setting)    | fu_for_open_pinfu            | True
-| Disable or enable pinfu tsumo                                                                | fu_for_pinfu_tsumo           | False
-| Counting renhou as 5 han or yakuman                                                          | renhou_as_yakuman            | False
-| Disable or enable Daisharin yakuman                                                          | has_daisharin                | False
-| Disable or enable Daisharin in other suits (Daisuurin, Daichikurin)                          | has_daisharin_other_suits    | False
-| Disable or enable yakuman for dealing into open hands                                        | has_sashikomi_yakuman        | False
-| Limit yakuman calculation to 6 (maximum score 192000)                                        | limit_to_sextuple_yakuman    | True
-| Disable or enable extra yakuman for all honors 7 pairs                                       | has_daichisei                | False
-| Disable or enable paarenchan without any yaku                                                | paarenchan_needs_yaku        | True
+| Feature                                                                                   | Keyword parameter         | Default value               |
+|-------------------------------------------------------------------------------------------|---------------------------|-----------------------------|
+| Disable or enable open tanyao yaku                                                        | has_open_tanyao           | False                       |
+| Disable or enable aka dora in the hand                                                    | has_aka_dora              | False                       |
+| Disable or enable double yakuman (like suuanko tanki)                                     | has_double_yakuman        | True                        |
+| Settings for different kazoe yakuman calculation (it сan be an yakuman or a sanbaiman)    | kazoe_limit               | HandConstants.KAZOE_LIMITED |
+| Support kiriage mangan                                                                    | kiriage                   | False                       |
+| Allow to disable additional +2 fu in open hand (you can make 1-20 hand with that setting) | fu_for_open_pinfu         | True                        |
+| Disable or enable pinfu tsumo                                                             | fu_for_pinfu_tsumo        | False                       |
+| Counting renhou as 5 han or yakuman                                                       | renhou_as_yakuman         | False                       |
+| Disable or enable Daisharin yakuman                                                       | has_daisharin             | False                       |
+| Disable or enable Daisharin in other suits (Daisuurin, Daichikurin)                       | has_daisharin_other_suits | False                       |
+| Disable or enable yakuman for dealing into open hands                                     | has_sashikomi_yakuman     | False                       |
+| Limit yakuman calculation to 6 (maximum score 192000)                                     | limit_to_sextuple_yakuman | True                        |
+| Disable or enable extra yakuman for all honors 7 pairs                                    | has_daichisei             | False                       |
+| Disable or enable paarenchan without any yaku                                             | paarenchan_needs_yaku     | True                        |
 
 The code was validated on tenhou.net phoenix replays in total on
 **11,120,125 hands**.
@@ -140,8 +140,8 @@ Aotenjou scoring rules
 ======================
 
 ```python
-tiles = self.TilesConverter.string_to_136_array(honors='11133555666777')
-win_tile = self.TilesConverter.string_to_136_array(honors='3')[0]
+tiles = TilesConverter.string_to_136_array(honors='111133555566667777')
+win_tile = TilesConverter.string_to_136_array(honors='3')[0]
 
 melds = [
     Meld(meld_type=Meld.KAN, tiles=TilesConverter.string_to_136_array(honors='1111'), opened=False),
@@ -150,7 +150,7 @@ melds = [
     Meld(meld_type=Meld.KAN, tiles=TilesConverter.string_to_136_array(honors='7777'), opened=False),
 ]
 
-result = hand.estimate_hand_value(tiles, win_tile, melds=melds, dora_indicators=TilesConverter.string_to_136_array(honors='44447777'),
+result = calculator.estimate_hand_value(tiles, win_tile, melds=melds, dora_indicators=TilesConverter.string_to_136_array(honors='44447777'),
     scores_calculator_factory=Aotenjou, config=HandConfig(is_riichi=True, is_tsumo=True, is_ippatsu=True, is_haitei=True, player_wind=EAST, round_wind=EAST))
 
 print(result.han, result.fu)
@@ -162,9 +162,9 @@ for fu_item in result.fu_details:
 
 Output:
 ```
-95 160
-50706024009129176059868128215100
-[Menzen Tsumo, Riichi, Ippatsu, Haitei Raoyue, Yakuhai (wind of place), Yakuhai (wind of round), Daisangen, Suu kantsu, Tsuu iisou, Suu ankou tanki, Dora 24]
+103 160
+12980742146337069071326240823050300
+[Menzen Tsumo, Riichi, Ippatsu, Haitei Raoyue, Yakuhai (wind of place), Yakuhai (wind of round), Daisangen, Suu Kantsu, Tsuu Iisou, Suu Ankou Tanki, Dora 32]
 {'fu': 32, 'reason': 'closed_terminal_kan'}
 {'fu': 32, 'reason': 'closed_terminal_kan'}
 {'fu': 32, 'reason': 'closed_terminal_kan'}
