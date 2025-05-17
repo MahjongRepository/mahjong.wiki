@@ -34,7 +34,7 @@ tenhou.net hand calculation.
 
 ## How to use
 
-You can find more examples here: [examples.py](https://github.com/MahjongRepository/mahjong/blob/master/doc/examples.py)
+You can find more examples here: https://github.com/MahjongRepository/mahjong/blob/master/doc/examples.py
 
 Let's calculate how much will cost this hand:
 
