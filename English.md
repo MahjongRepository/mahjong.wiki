@@ -1,4 +1,4 @@
-Python 3.10+ is supported.
+Python 3.9+ is supported.
 
 If you need Python 2 support, you can use the v1.1.11 version of the library.
 
