@@ -11,20 +11,20 @@ It supports optional features like:
 
 | Feature                                                                                   | Keyword parameter         | Default value               |
 |-------------------------------------------------------------------------------------------|---------------------------|-----------------------------|
-| Disable or enable open tanyao yaku                                                        | has_open_tanyao           | False                       |
-| Disable or enable aka dora in the hand                                                    | has_aka_dora              | False                       |
-| Disable or enable double yakuman (like suuanko tanki)                                     | has_double_yakuman        | True                        |
-| Settings for different kazoe yakuman calculation (it сan be an yakuman or a sanbaiman)    | kazoe_limit               | HandConstants.KAZOE_LIMITED |
+| Disable or enable open tanyao yaku                                                        | has\_open\_tanyao           | False                       |
+| Disable or enable aka dora in the hand                                                    | has\_aka\_dora              | False                       |
+| Disable or enable double yakuman (like suuanko tanki)                                     | has\_double\_yakuman        | True                        |
+| Settings for different kazoe yakuman calculation (it сan be an yakuman or a sanbaiman)    | kazoe\_limit               | HandConstants.KAZOE\_LIMITED |
 | Support kiriage mangan                                                                    | kiriage                   | False                       |
-| Allow to disable additional +2 fu in open hand (you can make 1-20 hand with that setting) | fu_for_open_pinfu         | True                        |
-| Disable or enable pinfu tsumo                                                             | fu_for_pinfu_tsumo        | False                       |
-| Counting renhou as 5 han or yakuman                                                       | renhou_as_yakuman         | False                       |
-| Disable or enable Daisharin yakuman                                                       | has_daisharin             | False                       |
-| Disable or enable Daisharin in other suits (Daisuurin, Daichikurin)                       | has_daisharin_other_suits | False                       |
-| Disable or enable yakuman for dealing into open hands                                     | has_sashikomi_yakuman     | False                       |
-| Limit yakuman calculation to 6 (maximum score 192000)                                     | limit_to_sextuple_yakuman | True                        |
-| Disable or enable extra yakuman for all honors 7 pairs                                    | has_daichisei             | False                       |
-| Disable or enable paarenchan without any yaku                                             | paarenchan_needs_yaku     | True                        |
+| Allow to disable additional +2 fu in open hand (you can make 1-20 hand with that setting) | fu\_for\_open\_pinfu         | True                        |
+| Disable or enable pinfu tsumo                                                             | fu\_for\_pinfu\_tsumo        | False                       |
+| Counting renhou as 5 han or yakuman                                                       | renhou\_as\_yakuman         | False                       |
+| Disable or enable Daisharin yakuman                                                       | has\_daisharin             | False                       |
+| Disable or enable Daisharin in other suits (Daisuurin, Daichikurin)                       | has\_daisharin\_other\_suits | False                       |
+| Disable or enable yakuman for dealing into open hands                                     | has\_sashikomi\_yakuman     | False                       |
+| Limit yakuman calculation to 6 (maximum score 192000)                                     | limit\_to\_sextuple\_yakuman | True                        |
+| Disable or enable extra yakuman for all honors 7 pairs                                    | has\_daichisei             | False                       |
+| Disable or enable paarenchan without any yaku                                             | paarenchan\_needs\_yaku     | True                        |
 
 The code was validated on tenhou.net phoenix replays in total on
 **11,120,125 hands**.
@@ -64,15 +64,14 @@ for fu_item in result.fu_details:
 ```
 
 Output:
-```
-1 40
-1300
-[Tanyao]
-{'fu': 30, 'reason': 'base'}
-{'fu': 4, 'reason': 'closed_pon'}
-{'fu': 4, 'reason': 'closed_pon'}
-{'fu': 2, 'reason': 'open_pon'}
-```
+
+    1 40
+    1300
+    [Tanyao]
+    {'fu': 30, 'reason': 'base'}
+    {'fu': 4, 'reason': 'closed_pon'}
+    {'fu': 4, 'reason': 'closed_pon'}
+    {'fu': 2, 'reason': 'open_pon'}
 
 ### How about tsumo?
 
@@ -87,16 +86,15 @@ for fu_item in result.fu_details:
 ```
 
 Output:
-```
-4 40
-4000 2000
-[Menzen Tsumo, Tanyao, San Ankou]
-{'fu': 20, 'reason': 'base'}
-{'fu': 4, 'reason': 'closed_pon'}
-{'fu': 4, 'reason': 'closed_pon'}
-{'fu': 4, 'reason': 'closed_pon'}
-{'fu': 2, 'reason': 'tsumo'}
-```
+
+    4 40
+    4000 2000
+    [Menzen Tsumo, Tanyao, San Ankou]
+    {'fu': 20, 'reason': 'base'}
+    {'fu': 4, 'reason': 'closed_pon'}
+    {'fu': 4, 'reason': 'closed_pon'}
+    {'fu': 4, 'reason': 'closed_pon'}
+    {'fu': 2, 'reason': 'tsumo'}
 
 ### What if we add open set?
 
@@ -113,18 +111,16 @@ for fu_item in result.fu_details:
 ```
 
 Output:
-```
-1 30
-1000
-[Tanyao]
-{'fu': 20, 'reason': 'base'}
-{'fu': 4, 'reason': 'closed_pon'}
-{'fu': 2, 'reason': 'open_pon'}
-{'fu': 2, 'reason': 'open_pon'}
-```
 
-Shanten calculation
-===================
+    1 30
+    1000
+    [Tanyao]
+    {'fu': 20, 'reason': 'base'}
+    {'fu': 4, 'reason': 'closed_pon'}
+    {'fu': 2, 'reason': 'open_pon'}
+    {'fu': 2, 'reason': 'open_pon'}
+
+# Shanten calculation
 
 ```python
 from mahjong.shanten import Shanten
@@ -136,8 +132,7 @@ result = shanten.calculate_shanten(tiles)
 print(result)
 ```
 
-Aotenjou scoring rules
-======================
+# Aotenjou scoring rules
 
 ```python
 tiles = TilesConverter.string_to_136_array(honors='111133555566667777')
@@ -161,15 +156,14 @@ for fu_item in result.fu_details:
 ```
 
 Output:
-```
-103 160
-12980742146337069071326240823050300
-[Menzen Tsumo, Riichi, Ippatsu, Haitei Raoyue, Yakuhai (wind of place), Yakuhai (wind of round), Daisangen, Suu Kantsu, Tsuu Iisou, Suu Ankou Tanki, Dora 32]
-{'fu': 32, 'reason': 'closed_terminal_kan'}
-{'fu': 32, 'reason': 'closed_terminal_kan'}
-{'fu': 32, 'reason': 'closed_terminal_kan'}
-{'fu': 32, 'reason': 'closed_terminal_kan'}
-{'fu': 20, 'reason': 'base'}
-{'fu': 2, 'reason': 'pair_wait'}
-{'fu': 2, 'reason': 'tsumo'}
-```
+
+    103 160
+    12980742146337069071326240823050300
+    [Menzen Tsumo, Riichi, Ippatsu, Haitei Raoyue, Yakuhai (wind of place), Yakuhai (wind of round), Daisangen, Suu Kantsu, Tsuu Iisou, Suu Ankou Tanki, Dora 32]
+    {'fu': 32, 'reason': 'closed_terminal_kan'}
+    {'fu': 32, 'reason': 'closed_terminal_kan'}
+    {'fu': 32, 'reason': 'closed_terminal_kan'}
+    {'fu': 32, 'reason': 'closed_terminal_kan'}
+    {'fu': 20, 'reason': 'base'}
+    {'fu': 2, 'reason': 'pair_wait'}
+    {'fu': 2, 'reason': 'tsumo'}
