@@ -1,4 +1,13 @@
-Documentation for the 1.4.0 version can be found here:
+# Mahjong Library Documentation
 
-*   \[\[English]]
-*   \[\[Chinese (简体中文)]]
+## v2 version (in development)
+
+*   \[\[v2-English]]
+*   \[\[v2-Chinese|中文]]
+
+## Previous Versions
+
+### v1
+
+*   \[\[v1-English]]
+*   \[\[v1-Chinese|中文]]
