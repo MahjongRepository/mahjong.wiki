@@ -4,6 +4,7 @@
 
 *   \[\[v2-English]]
 *   \[\[v2-Chinese]]
+*   \[\[v2-Japanese]]
 
 **v1**
 
