@@ -1,6 +1,3 @@
-> [!WARNING]
-> Urgent info that needs immediate user attention to avoid problems.
-
 Python 3.9+ is supported.
 
 If you need Python 2 support, you can use the v1.1.11 version of the library.
