@@ -9,7 +9,7 @@
 包含以下可选功能：
 
 | 功能 | 关键字参数 | 默认值 |
-|------|-----------|--------|
+| ---- | --------- | ------ |
 | 有无食断（非门前清断幺九是否成立） | `has_open_tanyao` | `False` |
 | 有无红宝牌 | `has_aka_dora` | `False` |
 | 有无双倍役满役种（如四暗刻单骑） | `has_double_yakuman` | `True` |
@@ -59,13 +59,15 @@ for fu_item in result.fu_details:
 
 输出：
 
-    1 40
-    1300
-    [Tanyao]
-    {'fu': 30, 'reason': 'base'}
-    {'fu': 4, 'reason': 'closed_pon'}
-    {'fu': 4, 'reason': 'closed_pon'}
-    {'fu': 2, 'reason': 'open_pon'}
+```text
+1 40
+1300
+[Tanyao]
+{'fu': 30, 'reason': 'base'}
+{'fu': 4, 'reason': 'closed_pon'}
+{'fu': 4, 'reason': 'closed_pon'}
+{'fu': 2, 'reason': 'open_pon'}
+```
 
 ### 如果是自摸呢？
 
@@ -81,14 +83,16 @@ for fu_item in result.fu_details:
 
 输出：
 
-    4 40
-    4000 2000
-    [Menzen Tsumo, Tanyao, San Ankou]
-    {'fu': 20, 'reason': 'base'}
-    {'fu': 4, 'reason': 'closed_pon'}
-    {'fu': 4, 'reason': 'closed_pon'}
-    {'fu': 4, 'reason': 'closed_pon'}
-    {'fu': 2, 'reason': 'tsumo'}
+```text
+4 40
+4000 2000
+[Menzen Tsumo, Tanyao, San Ankou]
+{'fu': 20, 'reason': 'base'}
+{'fu': 4, 'reason': 'closed_pon'}
+{'fu': 4, 'reason': 'closed_pon'}
+{'fu': 4, 'reason': 'closed_pon'}
+{'fu': 2, 'reason': 'tsumo'}
+```
 
 ### 如果有副露又会如何？
 
@@ -108,13 +112,15 @@ for fu_item in result.fu_details:
 
 输出：
 
-    1 30
-    1000
-    [Tanyao]
-    {'fu': 20, 'reason': 'base'}
-    {'fu': 4, 'reason': 'closed_pon'}
-    {'fu': 2, 'reason': 'open_pon'}
-    {'fu': 2, 'reason': 'open_pon'}
+```text
+1 30
+1000
+[Tanyao]
+{'fu': 20, 'reason': 'base'}
+{'fu': 4, 'reason': 'closed_pon'}
+{'fu': 2, 'reason': 'open_pon'}
+{'fu': 2, 'reason': 'open_pon'}
+```
 
 ### 立直与里宝牌
 
@@ -140,8 +146,10 @@ print(result.yaku)
 
 输出：
 
-    10 40
-    [Menzen Tsumo, Riichi, Tanyao, San Ankou, Dora 2, Ura Dora 3]
+```text
+10 40
+[Menzen Tsumo, Riichi, Tanyao, San Ankou, Dora 2, Ura Dora 3]
+```
 
 ### 三人麻将
 
@@ -178,10 +186,12 @@ print(result.yaku)
 
 输出：
 
-    8 20
-    8100 4100
-    12200
-    [Menzen Tsumo, Riichi, Pinfu, Ittsu, Dora 2, Ura Dora 1]
+```text
+8 20
+8100 4100
+12200
+[Menzen Tsumo, Riichi, Pinfu, Ittsu, Dora 2, Ura Dora 1]
+```
 
 ## 向听数计算
 
@@ -215,11 +225,13 @@ print("国士无双向听数:", Shanten.calculate_shanten_for_kokushi_hand(tiles
 
 输出：
 
-    一般形向听数: 2
-    听牌: 0
-    和牌形: -1
-    七对子向听数: 0
-    国士无双向听数: 0
+```text
+一般形向听数: 2
+听牌: 0
+和牌形: -1
+七对子向听数: 0
+国士无双向听数: 0
+```
 
 三人麻将不使用2m～8m，计算时传入 `is_three_player=True`：
 
@@ -232,8 +244,10 @@ print("三人麻将向听数:", Shanten.calculate_shanten(tiles, is_three_player
 
 输出：
 
-    四人麻将向听数: 1
-    三人麻将向听数: 2
+```text
+四人麻将向听数: 1
+三人麻将向听数: 2
+```
 
 ## 和牌判定
 
@@ -267,11 +281,13 @@ print("包含副露（杠子）:", Agari.is_agari(tiles, [open_set]))
 
 输出：
 
-    一般形: True
-    未完成形: False
-    七对子: True
-    国士无双: True
-    副露手（杠子）: True
+```text
+一般形: True
+未完成形: False
+七对子: True
+国士无双: True
+副露手（杠子）: True
+```
 
 ## 青天井规则
 
@@ -319,13 +335,15 @@ for fu_item in result.fu_details:
 
 输出：
 
-    103 160
-    12980742146337069071326240823050300
-    [Menzen Tsumo, Riichi, Ippatsu, Haitei Raoyue, Yakuhai (seat wind east), Yakuhai (round wind east), Daisangen, Suu Kantsu, Tsuu Iisou, Suu Ankou Tanki, Dora 16, Ura Dora 16]
-    {'fu': 32, 'reason': 'closed_terminal_kan'}
-    {'fu': 32, 'reason': 'closed_terminal_kan'}
-    {'fu': 32, 'reason': 'closed_terminal_kan'}
-    {'fu': 32, 'reason': 'closed_terminal_kan'}
-    {'fu': 20, 'reason': 'base'}
-    {'fu': 2, 'reason': 'pair_wait'}
-    {'fu': 2, 'reason': 'tsumo'}
+```text
+103 160
+12980742146337069071326240823050300
+[Menzen Tsumo, Riichi, Ippatsu, Haitei Raoyue, Yakuhai (seat wind east), Yakuhai (round wind east), Daisangen, Suu Kantsu, Tsuu Iisou, Suu Ankou Tanki, Dora 16, Ura Dora 16]
+{'fu': 32, 'reason': 'closed_terminal_kan'}
+{'fu': 32, 'reason': 'closed_terminal_kan'}
+{'fu': 32, 'reason': 'closed_terminal_kan'}
+{'fu': 32, 'reason': 'closed_terminal_kan'}
+{'fu': 20, 'reason': 'base'}
+{'fu': 2, 'reason': 'pair_wait'}
+{'fu': 2, 'reason': 'tsumo'}
+```

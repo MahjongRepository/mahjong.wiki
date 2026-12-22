@@ -9,7 +9,7 @@ Python 3.10以上に対応しています。
 以下のオプション機能をサポートしています:
 
 | 機能 | キーワード引数 | デフォルト値 |
-|------|----------------|--------------|
+| ---- | -------------- | ------------ |
 | 喰い断を有効にするかどうか | `has_open_tanyao` | `False` |
 | 赤ドラを有効にするかどうか | `has_aka_dora` | `False` |
 | ダブル役満（四暗刻単騎など）を有効にするかどうか | `has_double_yakuman` | `True` |
@@ -59,13 +59,15 @@ for fu_item in result.fu_details:
 
 出力:
 
-    1 40
-    1300
-    [Tanyao]
-    {'fu': 30, 'reason': 'base'}
-    {'fu': 4, 'reason': 'closed_pon'}
-    {'fu': 4, 'reason': 'closed_pon'}
-    {'fu': 2, 'reason': 'open_pon'}
+```text
+1 40
+1300
+[Tanyao]
+{'fu': 30, 'reason': 'base'}
+{'fu': 4, 'reason': 'closed_pon'}
+{'fu': 4, 'reason': 'closed_pon'}
+{'fu': 2, 'reason': 'open_pon'}
+```
 
 ### ツモの場合
 
@@ -81,14 +83,16 @@ for fu_item in result.fu_details:
 
 出力:
 
-    4 40
-    4000 2000
-    [Menzen Tsumo, Tanyao, San Ankou]
-    {'fu': 20, 'reason': 'base'}
-    {'fu': 4, 'reason': 'closed_pon'}
-    {'fu': 4, 'reason': 'closed_pon'}
-    {'fu': 4, 'reason': 'closed_pon'}
-    {'fu': 2, 'reason': 'tsumo'}
+```text
+4 40
+4000 2000
+[Menzen Tsumo, Tanyao, San Ankou]
+{'fu': 20, 'reason': 'base'}
+{'fu': 4, 'reason': 'closed_pon'}
+{'fu': 4, 'reason': 'closed_pon'}
+{'fu': 4, 'reason': 'closed_pon'}
+{'fu': 2, 'reason': 'tsumo'}
+```
 
 ### 副露がある場合
 
@@ -108,13 +112,15 @@ for fu_item in result.fu_details:
 
 出力:
 
-    1 30
-    1000
-    [Tanyao]
-    {'fu': 20, 'reason': 'base'}
-    {'fu': 4, 'reason': 'closed_pon'}
-    {'fu': 2, 'reason': 'open_pon'}
-    {'fu': 2, 'reason': 'open_pon'}
+```text
+1 30
+1000
+[Tanyao]
+{'fu': 20, 'reason': 'base'}
+{'fu': 4, 'reason': 'closed_pon'}
+{'fu': 2, 'reason': 'open_pon'}
+{'fu': 2, 'reason': 'open_pon'}
+```
 
 ### 立直と裏ドラ
 
@@ -140,8 +146,10 @@ print(result.yaku)
 
 出力:
 
-    10 40
-    [Menzen Tsumo, Riichi, Tanyao, San Ankou, Dora 2, Ura Dora 3]
+```text
+10 40
+[Menzen Tsumo, Riichi, Tanyao, San Ankou, Dora 2, Ura Dora 3]
+```
 
 ### 三人麻雀
 
@@ -178,10 +186,12 @@ print(result.yaku)
 
 出力:
 
-    8 20
-    8100 4100
-    12200
-    [Menzen Tsumo, Riichi, Pinfu, Ittsu, Dora 2, Ura Dora 1]
+```text
+8 20
+8100 4100
+12200
+[Menzen Tsumo, Riichi, Pinfu, Ittsu, Dora 2, Ura Dora 1]
+```
 
 ## シャンテン数計算
 
@@ -215,11 +225,13 @@ print("国士無双シャンテン数:", Shanten.calculate_shanten_for_kokushi_h
 
 出力:
 
-    一般形シャンテン数: 2
-    テンパイ: 0
-    和了形: -1
-    七対子シャンテン数: 0
-    国士無双シャンテン数: 0
+```text
+一般形シャンテン数: 2
+テンパイ: 0
+和了形: -1
+七対子シャンテン数: 0
+国士無双シャンテン数: 0
+```
 
 2m〜8mを使わない三人麻雀では `is_three_player=True` を指定します:
 
@@ -232,8 +244,10 @@ print("三人麻雀シャンテン数:", Shanten.calculate_shanten(tiles, is_thr
 
 出力:
 
-    四人麻雀シャンテン数: 1
-    三人麻雀シャンテン数: 2
+```text
+四人麻雀シャンテン数: 1
+三人麻雀シャンテン数: 2
+```
 
 ## 和了判定
 
@@ -267,11 +281,13 @@ print("副露あり（槓子）:", Agari.is_agari(tiles, [open_set]))
 
 出力:
 
-    一般形: True
-    未完成形: False
-    七対子: True
-    国士無双: True
-    副露手（槓子）: True
+```text
+一般形: True
+未完成形: False
+七対子: True
+国士無双: True
+副露手（槓子）: True
+```
 
 ## 青天井ルール
 
@@ -319,13 +335,15 @@ for fu_item in result.fu_details:
 
 出力:
 
-    103 160
-    12980742146337069071326240823050300
-    [Menzen Tsumo, Riichi, Ippatsu, Haitei Raoyue, Yakuhai (seat wind east), Yakuhai (round wind east), Daisangen, Suu Kantsu, Tsuu Iisou, Suu Ankou Tanki, Dora 16, Ura Dora 16]
-    {'fu': 32, 'reason': 'closed_terminal_kan'}
-    {'fu': 32, 'reason': 'closed_terminal_kan'}
-    {'fu': 32, 'reason': 'closed_terminal_kan'}
-    {'fu': 32, 'reason': 'closed_terminal_kan'}
-    {'fu': 20, 'reason': 'base'}
-    {'fu': 2, 'reason': 'pair_wait'}
-    {'fu': 2, 'reason': 'tsumo'}
+```text
+103 160
+12980742146337069071326240823050300
+[Menzen Tsumo, Riichi, Ippatsu, Haitei Raoyue, Yakuhai (seat wind east), Yakuhai (round wind east), Daisangen, Suu Kantsu, Tsuu Iisou, Suu Ankou Tanki, Dora 16, Ura Dora 16]
+{'fu': 32, 'reason': 'closed_terminal_kan'}
+{'fu': 32, 'reason': 'closed_terminal_kan'}
+{'fu': 32, 'reason': 'closed_terminal_kan'}
+{'fu': 32, 'reason': 'closed_terminal_kan'}
+{'fu': 20, 'reason': 'base'}
+{'fu': 2, 'reason': 'pair_wait'}
+{'fu': 2, 'reason': 'tsumo'}
+```

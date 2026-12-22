@@ -10,7 +10,7 @@ This package can be used to calculate riichi mahjong hand details (han, fu, yaku
 It supports optional features like:
 
 | Feature | Keyword parameter | Default value |
-|---------|-------------------|---------------|
+| ------- | ----------------- | ------------- |
 | Disable or enable open tanyao yaku | `has_open_tanyao` | `False` |
 | Disable or enable aka dora in the hand | `has_aka_dora` | `False` |
 | Disable or enable double yakuman (like suuanko tanki) | `has_double_yakuman` | `True` |
@@ -60,13 +60,15 @@ for fu_item in result.fu_details:
 
 Output:
 
-    1 40
-    1300
-    [Tanyao]
-    {'fu': 30, 'reason': 'base'}
-    {'fu': 4, 'reason': 'closed_pon'}
-    {'fu': 4, 'reason': 'closed_pon'}
-    {'fu': 2, 'reason': 'open_pon'}
+```text
+1 40
+1300
+[Tanyao]
+{'fu': 30, 'reason': 'base'}
+{'fu': 4, 'reason': 'closed_pon'}
+{'fu': 4, 'reason': 'closed_pon'}
+{'fu': 2, 'reason': 'open_pon'}
+```
 
 ### How about tsumo?
 
@@ -82,14 +84,16 @@ for fu_item in result.fu_details:
 
 Output:
 
-    4 40
-    4000 2000
-    [Menzen Tsumo, Tanyao, San Ankou]
-    {'fu': 20, 'reason': 'base'}
-    {'fu': 4, 'reason': 'closed_pon'}
-    {'fu': 4, 'reason': 'closed_pon'}
-    {'fu': 4, 'reason': 'closed_pon'}
-    {'fu': 2, 'reason': 'tsumo'}
+```text
+4 40
+4000 2000
+[Menzen Tsumo, Tanyao, San Ankou]
+{'fu': 20, 'reason': 'base'}
+{'fu': 4, 'reason': 'closed_pon'}
+{'fu': 4, 'reason': 'closed_pon'}
+{'fu': 4, 'reason': 'closed_pon'}
+{'fu': 2, 'reason': 'tsumo'}
+```
 
 ### What if we add open set?
 
@@ -109,13 +113,15 @@ for fu_item in result.fu_details:
 
 Output:
 
-    1 30
-    1000
-    [Tanyao]
-    {'fu': 20, 'reason': 'base'}
-    {'fu': 4, 'reason': 'closed_pon'}
-    {'fu': 2, 'reason': 'open_pon'}
-    {'fu': 2, 'reason': 'open_pon'}
+```text
+1 30
+1000
+[Tanyao]
+{'fu': 20, 'reason': 'base'}
+{'fu': 4, 'reason': 'closed_pon'}
+{'fu': 2, 'reason': 'open_pon'}
+{'fu': 2, 'reason': 'open_pon'}
+```
 
 ### Riichi and Ura dora
 
@@ -141,8 +147,10 @@ print(result.yaku)
 
 Output:
 
-    10 40
-    [Menzen Tsumo, Riichi, Tanyao, San Ankou, Dora 2, Ura Dora 3]
+```text
+10 40
+[Menzen Tsumo, Riichi, Tanyao, San Ankou, Dora 2, Ura Dora 3]
+```
 
 ### Three-player mahjong
 
@@ -179,10 +187,12 @@ print(result.yaku)
 
 Output:
 
-    8 20
-    8100 4100
-    12200
-    [Menzen Tsumo, Riichi, Pinfu, Ittsu, Dora 2, Ura Dora 1]
+```text
+8 20
+8100 4100
+12200
+[Menzen Tsumo, Riichi, Pinfu, Ittsu, Dora 2, Ura Dora 1]
+```
 
 ## Shanten calculation
 
@@ -216,11 +226,13 @@ print("Kokushi shanten:", Shanten.calculate_shanten_for_kokushi_hand(tiles))
 
 Output:
 
-    Regular hand shanten: 2
-    Tenpai hand: 0
-    Complete hand: -1
-    Chiitoitsu shanten: 0
-    Kokushi shanten: 0
+```text
+Regular hand shanten: 2
+Tenpai hand: 0
+Complete hand: -1
+Chiitoitsu shanten: 0
+Kokushi shanten: 0
+```
 
 For three-player mahjong, where 2m-8m are not used, pass `is_three_player=True`:
 
@@ -233,8 +245,10 @@ print("Three-player shanten:", Shanten.calculate_shanten(tiles, is_three_player=
 
 Output:
 
-    Four-player shanten: 1
-    Three-player shanten: 2
+```text
+Four-player shanten: 1
+Three-player shanten: 2
+```
 
 ## Agari (winning hand detection)
 
@@ -268,11 +282,13 @@ print("Open hand with kan:", Agari.is_agari(tiles, [open_set]))
 
 Output:
 
-    Regular hand: True
-    Incomplete hand: False
-    Seven pairs: True
-    Kokushi: True
-    Open hand with kan: True
+```text
+Regular hand: True
+Incomplete hand: False
+Seven pairs: True
+Kokushi: True
+Open hand with kan: True
+```
 
 ## Aotenjou scoring rules
 
@@ -320,13 +336,15 @@ for fu_item in result.fu_details:
 
 Output:
 
-    103 160
-    12980742146337069071326240823050300
-    [Menzen Tsumo, Riichi, Ippatsu, Haitei Raoyue, Yakuhai (seat wind east), Yakuhai (round wind east), Daisangen, Suu Kantsu, Tsuu Iisou, Suu Ankou Tanki, Dora 16, Ura Dora 16]
-    {'fu': 32, 'reason': 'closed_terminal_kan'}
-    {'fu': 32, 'reason': 'closed_terminal_kan'}
-    {'fu': 32, 'reason': 'closed_terminal_kan'}
-    {'fu': 32, 'reason': 'closed_terminal_kan'}
-    {'fu': 20, 'reason': 'base'}
-    {'fu': 2, 'reason': 'pair_wait'}
-    {'fu': 2, 'reason': 'tsumo'}
+```text
+103 160
+12980742146337069071326240823050300
+[Menzen Tsumo, Riichi, Ippatsu, Haitei Raoyue, Yakuhai (seat wind east), Yakuhai (round wind east), Daisangen, Suu Kantsu, Tsuu Iisou, Suu Ankou Tanki, Dora 16, Ura Dora 16]
+{'fu': 32, 'reason': 'closed_terminal_kan'}
+{'fu': 32, 'reason': 'closed_terminal_kan'}
+{'fu': 32, 'reason': 'closed_terminal_kan'}
+{'fu': 32, 'reason': 'closed_terminal_kan'}
+{'fu': 20, 'reason': 'base'}
+{'fu': 2, 'reason': 'pair_wait'}
+{'fu': 2, 'reason': 'tsumo'}
+```
